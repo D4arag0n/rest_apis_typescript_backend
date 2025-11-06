@@ -1,0 +1,18 @@
+{
+    "compilerOptions": {
+      "target": "ESNext",
+      "moduleResolution": "nodenext",
+      "module": "nodenext",
+      "rootDir": "./src",
+      "outDir": "./dist",
+      "lib": ["esnext"],
+      "strict": false,
+      "esModuleInterop": true,
+      "declaration": true,
+      "experimentalDecorators": true,
+      "emitDecoratorMetadata": true
+      //"skipLibCheck": true
+    },
+    "include": ["src/**/*.ts"],
+    "exclude": ["src/**/*.test.ts"]
+  }

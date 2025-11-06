@@ -1,0 +1,117 @@
+-para creare un nuevo proyecto con node
+>npm init
+
+-una vez creado el proyecto, creamos los archivos index.ts y server.ts
+
+-para poder trabajar y usar en node los modulos y hacer el export de las funciones, agregamos en 
+el archivo package.json la siguiente linea 
+"type": "module"
+
+-para que nos permita leer y usar Typescript agregamos las siguientes extensiones
+>npm i -D typescript ts-node
+
+para que pueda ejecutar y actualizar el servidor cada que haya cambios 
+instalamos la siguiente libreria
+>npm i -D nodemon
+
+*en mi caso tuve que crear el archivo tsconfig.json para que pudiera guardar y ejecutar los cambios correctamente
+
+En package.json agregué la siguiente linea
+"dev": "nodemon --exec ts-node src/index.ts"
+
+Ejecutamos, lo que hace este comando es compilar el o los archivos .ts, (para esto revisar archivo tsconfig.json)
+>npx tsc src/index.ts o solo >npx tsc , para que compile los archivos a como se especifico en el archivo tsconfig.json
+
+Instalacion de ExpressJS
+>npm i express
+y tambien para que se pueda usar typescript en express
+>npm i -D @types/express
+
+En server.ts agregamos la librearia para usar express
+
+Creamos un archivo router.ts para manejar las rutas de la Rest API
+
+=========== BD =========
+Para este proyecto se usa https://render.com/ es una pagina que nos permite crear y subir nuestro proyecto con una BD PosgreSQL
+creamos la BD
+
+tambien usaremos como ORM Sequelize https://sequelize.org/docs/v6/getting-started/ e 
+intalaremos la dependencia para usar PosgreSQL
+>npm install --save sequelize 
+y luego la dependencia correspondiente a PosgreSQL
+>npm install --save pg pg-hstore
+
+Creamos la carpeta config dentro de src y en config creamos el archivo db.ts
+En el archivo db.ts importamos Sequelize
+
+instalamos , para poder usar Typescript
+>npm i sequelize-typescript 
+
+instalamos dotenv para poder usar las variables de entorno
+>npm i dotenv
+
+=============Peticiones==========
+Una vez creado el modelo, ya podemos trabajar con las peticiones,
+para poder crear un producto, creamos src->handlers->product.ts, este archivo contendra las funciones que serán llamadas 
+por el archivo router.ts dentro de las peticiones
+
+===========Testing==============
+Para el testing de las RESTAPI usaremos Jest y Supertest, instalamos las dependencia de estas dos herramientas
+>npm i -D supertest @types/supertest jest @types/jest ts-jest
+
+Ya instaladas las dependencias , Ejecutamos
+>npx ts-jest config:init //Este comando nos generar el archivo jest.config.js
+
+Jest puede leer los archivos que se encuentren como .test.js o .spec.js 
+o los que esten en la carpeta nombrada __test__, en este caso usaremos la ultima, creando la carpeta __test__
+
+para poder ejecutar las pruebas, en el archivo package.json agregamos en la parte de Scripts, el comando 
+>"test": "jest" y en la linea de comandos ejecutamos 
+>npm test
+
+Code Coverage -> Es un indicativo que nos permite saber cuanto del codigo ha sido probado y para esto agregamos la siguiente
+linea en el archivo package.json
+"test:coverage": "npm run pretest && jest --detectOpenHandles --coverage"
+y ejecutamos el siguiente comando
+>npm run test:coverage
+
+===========Documentacion============
+Para documentar nuestras apis instalamos lo siguiente
+>npm i swagger-jsdoc swagger-ui-express
+y tambien
+>npm i -D @types/swagger-jsdoc @types/swagger-ui-express
+
+y en la carpeta config creamos el archivo swagger.ts donde se indican las opciones correspondientes 
+
+En el archivo server.ts agregamos  ->server.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec) ) lo cual 
+habilita un endpoint para poder accesar a la documentación desde esa URL
+
+En el archivo router.ts ahi agregamos las respectiva documentación 
+
+==============CORS===============
+Habilitamos CORS, instalamos la dependencia correspondiente
+>npm i cors
+>npm i -D @types/cors //Este es para tener el soporte a typescript
+La configuracion de Cors, se hace en el archivo server.ts
+
+Instalamos Morga, este es un Middleware que nos va a loguear, es como una bitacora de las peticiones que se hagan, y que se 
+van a mostrar en consola
+>npm i morgan
+>npm i --save-dev @types/morgan
+La configuracion de Morgan se hace en el archivo server.ts
+
+===========Compilar=============
+En el archivo package.json, agregamos la siguiente linea
+"build": "tsc", eesta linea es para que haga la compilacion del proyecto, y se cree la carpeta dist,
+tambien se agrego en el archivo tsconfig.json, la siguiente linea 
+"exclude": ["src/**/*.test.ts"] esta permite excluir ciertos archivos cuando se haga el build,
+y en la carpeta config->db.ts, se le quito la extension a esta linea 
+models: [__dirname + '/../models/**/*'] estaba como models: [__dirname + '/../models/**/*.ts'],
+despues de todo esto se ejecuta el commando
+>npm run build 
+
+===========Subir a repositorio===============
+Tenemos que crear nuestro repositorio en git hub
+ya dado de alta ejecutamos los siguientes comandos
+>git init
+>git add . //Para agregar todos nuestros archivos
